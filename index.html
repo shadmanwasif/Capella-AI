@@ -800,5 +800,115 @@
 
         resetChatUI();
     </script>
+    <!-- MarkabSoftware Floating Badge -->
+<style>
+  .ms-badge-wrap {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .ms-badge {
+    background: #111827;
+    color: #f9fafb;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #374151;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .ms-badge:hover {
+    background: #1f2937;
+    transform: translateY(-1px);
+  }
+
+  .ms-badge strong {
+    color: #60a5fa;
+  }
+
+  .ms-popup {
+    display: none;
+    position: absolute;
+    bottom: 34px;
+    right: 0;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    padding: 6px 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .ms-popup.show {
+    display: flex;
+  }
+
+  .ms-enter-btn {
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    transition: background 0.2s;
+  }
+
+  .ms-enter-btn:hover {
+    background: #1d4ed8;
+  }
+
+  .ms-close-btn {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .ms-close-btn:hover {
+    color: #f87171;
+  }
+</style>
+
+<div class="ms-badge-wrap" id="msBadgeWrap">
+  <div class="ms-popup" id="msPopup">
+    <a href="https://markabsoftware.is-an.app" target="_blank" rel="noopener noreferrer" class="ms-enter-btn">Enter ↗</a>
+    <button type="button" class="ms-close-btn" id="msCloseBtn" title="Hide Badge">✕</button>
+  </div>
+  <div class="ms-badge" id="msBadge">
+    Owned by <strong>MarkabSoftware</strong>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const wrap = document.getElementById("msBadgeWrap");
+    const badge = document.getElementById("msBadge");
+    const popup = document.getElementById("msPopup");
+    const closeBtn = document.getElementById("msCloseBtn");
+
+    badge.addEventListener("click", function () {
+      popup.classList.toggle("show");
+    });
+
+    closeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      wrap.style.display = "none";
+    });
+  })();
+</script>
+<!-- End MarkabSoftware Floating Badge -->
 </body>
 </html>
